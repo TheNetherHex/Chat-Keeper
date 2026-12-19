@@ -1,0 +1,36 @@
+{
+	"schemaVersion": 1,
+	"id": "chatkeeper",
+	"version": "${version}",
+	"name": "Chat Keeper",
+	"description": "Saves in-game chat history to text files.",
+	"authors": [
+		"hex00"
+	],
+	"license": "MIT",
+	"environment": "client",
+	"entrypoints": {
+		"client": [
+			"net.fabric.hex00.chatkeeper.client.ChatKeeperClient"
+		],
+		"modmenu": [
+			"net.fabric.hex00.chatkeeper.client.compat.ModMenuIntegration"
+		]
+	},
+	"mixins": [
+		{
+			"config": "chatkeeper.client.mixins.json",
+			"environment": "client"
+		}
+	],
+	"depends": {
+		"fabricloader": ">=0.16.0",
+		"minecraft": "~1.21.1",
+		"java": ">=21",
+		"fabric-api": "*",
+		"cloth-config": "*"
+	},
+	"suggests": {
+		"modmenu": "*"
+	}
+}
